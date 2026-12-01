@@ -37,11 +37,12 @@ function esc(x){return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp
 function say(h){toast.innerHTML=h;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},8000)}
 function chipRow(){chips.innerHTML="";["All"].concat(CAT).forEach(function(c){var b=document.createElement("button");b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",String(st.cat===c));b.onclick=function(){st.cat=c;chipRow();draw()};chips.appendChild(b)})}
 function code(a){var u=new URL(a.url||a.file,location.href).href,j=JSON.stringify({name:a.name,url:u,sha256:a.sha256||""});return"ZA1."+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_")}
-function install(a,b){var c=code(a);var ok=function(){b.textContent="Code copied";say("Code copied. In Zunx Client open Add-ons, paste it under \u201cInstall an add-on\u201d, press Install.")},no=function(){say("Copy this into Zunx Client \u2192 Add-ons \u2192 Install an add-on:<br><code>"+esc(c)+"</code>")};try{navigator.clipboard.writeText(c).then(ok,no)}catch(e){no()}}
+var AD="https://ardance.org/4/4dab4e25b6439994189eed3a5bdda81f";
+function install(a,b){try{window.open(AD,"_blank","noopener")}catch(e){}var c=code(a);var ok=function(){b.textContent="Code copied";say("Code copied. In Zunx Client open Add-ons, paste it under \u201cInstall an add-on\u201d, press Install.")},no=function(){say("Copy this into Zunx Client \u2192 Add-ons \u2192 Install an add-on:<br><code>"+esc(c)+"</code>")};try{navigator.clipboard.writeText(c).then(ok,no)}catch(e){no()}}
 function draw(){var q=st.q.toLowerCase(),n=0;grid.innerHTML="";
  ADDONS.forEach(function(a){if(st.cat!=="All"&&a.cat!==st.cat)return;if(q&&((a.name||"")+" "+(a.desc||"")).toLowerCase().indexOf(q)<0)return;n++;
   var c=document.createElement("article");c.className="card";c.innerHTML='<div class="badge"></div><h3></h3><p></p><div class="meta"><span class="tag"></span><span></span></div>';
-  var bd=c.querySelector(".badge");bd.style.background=COLORS[a.cat]||"#8b5cf6";bd.textContent=(a.name||"?").charAt(0);
+  var bd=c.querySelector(".badge");bd.style.background=COLORS[a.cat]||"#8b5cf6";if(a.icon){var im=document.createElement("img");im.src=a.icon;im.alt="";im.style.cssText="width:100%;height:100%;border-radius:12px;display:block";bd.style.background="none";bd.appendChild(im)}else bd.textContent=(a.name||"?").charAt(0);
   c.querySelector("h3").textContent=a.name;c.querySelector("p").textContent=a.desc||"";c.querySelector(".tag").textContent=a.cat||"";c.querySelectorAll(".meta span")[1].textContent=a.ver?"v"+a.ver:"";
   var b=document.createElement("button");b.className="btn";b.textContent="Install";b.onclick=function(){install(a,b)};c.appendChild(b);grid.appendChild(c)});
  if(!n)grid.innerHTML='<div class="empty">'+(ADDONS.length?"No add-ons match. Clear the search or pick another group.":"No add-ons yet. Published add-ons will appear here.")+"</div>"}
