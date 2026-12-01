@@ -212,7 +212,7 @@ footer a:hover{color:var(--red)}
 <header class="hero wrap">
   <span class="eyebrow">Free add-ons · One-click install</span>
   <h1>Supercharge your launcher with <span class="grad">Zunx Add-ons</span></h1>
-  <p class="lead">Pick an add-on, copy the code, paste it into Zunx Client. That's it. More instances, more features, zero hassle.</p>
+  <p class="lead">Pick an add-on and press Install. It goes straight into Zunx Client. More instances, more features, zero hassle.</p>
   <div class="cta">
     <a class="btn pri" href="#store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Browse add-ons</a>
     <a class="btn sec" href="https://zunxclient.github.io/zunxclient/">Visit Zunx website</a>
@@ -220,7 +220,7 @@ footer a:hover{color:var(--red)}
   <div class="trust"><span>100% free</span><span>For Windows</span><span>Java included</span></div>
   <div class="stats rv">
     <div class="stat"><b data-n="3">0</b><span>steps to install</span></div>
-    <div class="stat"><b data-n="1">0</b><span>click to copy</span></div>
+    <div class="stat"><b data-n="1">0</b><span>click to install</span></div>
     <div class="stat"><b data-n="0">0</b><span>extra tools needed</span></div>
     <div class="stat"><b>Free</b><span>always</span></div>
   </div>
@@ -238,9 +238,9 @@ footer a:hover{color:var(--red)}
 <section id="how"><div class="wrap">
   <div class="sh rv"><div><h2>How it works</h2><p>Three steps from this page to your game.</p></div></div>
   <div class="steps">
-    <div class="step rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></div><h3>Press Install</h3><p>Pick an add-on above. The install code is copied to your clipboard for you.</p></div>
-    <div class="step rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M17.5 3v7M14 6.5h7"/></svg></div><h3>Open Add-ons in Zunx</h3><p>In Zunx Client open the Add-ons page and find “Install an add-on”.</p></div>
-    <div class="step rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>Paste &amp; play</h3><p>Paste the code, press Install, and your new add-on is ready to use.</p></div>
+    <div class="step rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></div><h3>Press Install</h3><p>Pick an add-on above and press Install. Nothing to copy or paste.</p></div>
+    <div class="step rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M17.5 3v7M14 6.5h7"/></svg></div><h3>Zunx Client opens</h3><p>Your browser hands the add-on straight to the launcher. Allow it if asked.</p></div>
+    <div class="step rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>Installed &amp; ready</h3><p>The add-on installs automatically. Just launch and play.</p></div>
   </div>
 </div></section>
 
@@ -278,20 +278,18 @@ footer a:hover{color:var(--red)}
   <div class="sheet">
     <h3 id="mt">Install add-on</h3>
     <p id="ms">Your install code:</p>
-    <code class="codebox" id="code"></code>
-    <ol>
-      <li>Open <b>Zunx Client</b> → <b>Add-ons</b></li>
-      <li>Paste the code under <b>“Install an add-on”</b></li>
-      <li>Press <b>Install</b></li>
-    </ol>
-    <div class="row"><button class="btn pri" id="copy" type="button">Copy code</button><button class="btn sec" id="close" type="button">Done</button></div>
+    <div id="manual" hidden>
+      <p style="margin:0 0 8px;color:var(--mute);font-size:13.5px">Backup: paste this code in Zunx Client → Add-ons → Install an add-on.</p>
+      <code class="codebox" id="code"></code>
+    </div>
+    <div class="row"><button class="btn pri" id="copy" type="button">Try again</button><button class="btn sec" id="close" type="button">Done</button></div>
   </div>
 </div>
 
 <script>
 var CAT=["Extra features","Game looks","More tools"],COLORS={"Extra features":"#e11d3a","Game looks":"#ec4899","More tools":"#f2572d"},ADDONS=[],st={cat:"All",q:""},cur="";
 var grid=document.getElementById("grid"),chips=document.getElementById("chips"),modal=document.getElementById("modal");
-var AD="https://ardance.org/4/4dab4e25b6439994189eed3a5bdda81f";
+var fb,AD="https://ardance.org/4/4dab4e25b6439994189eed3a5bdda81f";
 
 /* theme */
 var root=document.documentElement;
@@ -312,9 +310,13 @@ function copyCode(){var c=cur,s=document.getElementById("ms"),b=document.getElem
  try{navigator.clipboard.writeText(c).then(ok,no)}catch(e){no()}}
 function install(a){
  try{window.open(AD,"_blank","noopener")}catch(e){}   /* ad page opens when Install/Download is pressed */
- cur=code(a);document.getElementById("mt").textContent="Install "+a.name;document.getElementById("code").textContent=cur;
- modal.classList.add("on");copyCode();document.getElementById("close").focus()}
-document.getElementById("copy").onclick=copyCode;
+ cur=code(a);document.getElementById("mt").textContent="Installing "+a.name+"…";document.getElementById("code").textContent=cur;
+ document.getElementById("ms").textContent="Opening Zunx Client. It installs the add-on automatically.";
+ modal.classList.add("on");document.getElementById("close").focus();
+ try{navigator.clipboard.writeText(cur).catch(function(){})}catch(e){}
+ location.href="zunx://install-addon?code="+encodeURIComponent(cur);
+ clearTimeout(fb);fb=setTimeout(function(){document.getElementById("manual").hidden=false;document.getElementById("ms").textContent="If Zunx Client didn't open, make sure it is installed and updated, then press Try again."},2500)}
+document.getElementById("copy").onclick=function(){location.href="zunx://install-addon?code="+encodeURIComponent(cur);copyCode()};
 function closeM(){modal.classList.remove("on")}
 document.getElementById("close").onclick=closeM;
 modal.addEventListener("click",function(e){if(e.target===modal)closeM()});
