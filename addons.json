@@ -1,1 +1,13 @@
-{ "addons": [] }
+{
+  "addons": [
+    {
+      "id": "extra-instances",
+      "name": "Extra Instances",
+      "desc": "Download more instances from the Instances page: OneClient, popular modpacks, a Lunar-style client and BatMod.",
+      "cat": "Extra features",
+      "ver": "2.0.0",
+      "file": "files/extra-instances.zunx",
+      "sha256": "3ed9f824c73222e531b3f256e0b0fe82a1e8442a168b2297355f6a9220080c8d"
+    }
+  ]
+}
